@@ -48,6 +48,7 @@ module.exports = class CartItem {
 
     get total() {
         //TODO Implement this method
+        return this.price * this.quantity;
     }
     //endregion public methods
 
