@@ -8,7 +8,7 @@ module.exports = class CartItem {
 
     //region private attributes
     //TODO Missing private attributs
-    _articleId
+    #_articleId
     _name
     _quantity
     _price
@@ -18,7 +18,7 @@ module.exports = class CartItem {
     //region public methods
     constructor(articleId, name, quantity, price) {
         //TODO Implement this method
-        this._articleId = articleId;
+        this.#articleId = articleId;
         this._name = name;
         this._quantity = quantity;
         this._price = price;
@@ -26,7 +26,7 @@ module.exports = class CartItem {
 
     get articleId() {
         //TODO Implement this method
-        return this._articleId
+        return this.#_articleId
     }
 
     get name() {
@@ -63,6 +63,8 @@ module.exports = class CartItem {
     //region private methods
     set #articleId(value) {
         //TODO Implement this method
+        this.#validateArticleId(value);
+        this.#_articleId = value;
     }
 
     set #name(value) {
@@ -71,6 +73,9 @@ module.exports = class CartItem {
 
     #validateArticleId(articleId) {
         //TODO Implement this method
+        if (typeof articleId !== "number" || articleId < 1) {
+            throw new InvalidArticleIdException();
+        }
     }
 
     #validateQuantity(quantity) {
