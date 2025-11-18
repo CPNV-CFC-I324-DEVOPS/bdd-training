@@ -66,7 +66,7 @@ module.exports = class CartItem {
     }
 
     set #name(value) {
-
+        this.#name = value;
     }
 
     #validateArticleId(articleId) {
