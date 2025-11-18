@@ -52,6 +52,7 @@ module.exports = class CartItem {
 
     set price(value) {
         //TODO Implement this method
+        this.#validatePrice(value);
         this._price = value;
     }
 
