@@ -8,6 +8,11 @@ module.exports = class CartItem {
 
     //region private attributes
     //TODO Missing private attributs
+    #articleId
+    #name
+    #quantity
+    #price
+
     //endregion private attributes
 
     //region public methods
@@ -60,7 +65,7 @@ module.exports = class CartItem {
     }
 
     set #name(value) {
-        //TODO Implement this method
+
     }
 
     #validateArticleId(articleId) {
