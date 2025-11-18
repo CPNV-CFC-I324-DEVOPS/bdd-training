@@ -9,9 +9,9 @@ module.exports = class CartItem {
     //region private attributes
     //TODO Missing private attributs
     #_articleId
-    _name
+    #_name
     #_quantity
-    _price
+    #_price
 
     //endregion private attributes
 
@@ -19,9 +19,9 @@ module.exports = class CartItem {
     constructor(articleId, name, quantity, price) {
         //TODO Implement this method
         this.#articleId = articleId;
-        this._name = name;
-        this.#_quantity = quantity;
-        this._price = price;
+        this.#name = name;
+        this.quantity = quantity;
+        this.price = price;
     }
 
     get articleId() {
@@ -31,32 +31,34 @@ module.exports = class CartItem {
 
     get name() {
         //TODO Implement this method
-        return this._name;
+        return this.#_name;
     }
 
     get quantity() {
         //TODO Implement this method
-        return this._quantity
+        return this.#_quantity
     }
 
     set quantity(value) {
         //TODO Implement this method
-        this._quantity = value;
+        this.#validateQuantity(value);
+        this.#_quantity = value;
     }
 
     get price() {
         //TODO Implement this method
-        return this._price
+        return this.#_price
     }
 
     set price(value) {
         //TODO Implement this method
-        this._price = value;
+        this.#validatePrice(value);
+        this.#_price = value;
     }
 
     get total() {
         //TODO Implement this method
-        return this._price * this._quantity;
+        return this.#_price * this.#_quantity;
     }
     //endregion public methods
 
@@ -68,7 +70,10 @@ module.exports = class CartItem {
     }
 
     set #name(value) {
-        this.#name = value;
+        if (typeof value !== "string" || value.trim() === "") {
+            throw new Error("Invalid Name");
+        }
+        this.#_name = value;
     }
 
     #validateArticleId(articleId) {
@@ -87,6 +92,9 @@ module.exports = class CartItem {
 
     #validatePrice(price) {
         //TODO Implement this method
+        if (typeof price !== "number" || price < 10) {
+            throw new InvalidPriceException();
+        }
     }
     //endregion private methods
 }
