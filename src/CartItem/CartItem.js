@@ -10,7 +10,7 @@ module.exports = class CartItem {
     //TODO Missing private attributs
     #_articleId
     _name
-    _quantity
+    #_quantity
     _price
 
     //endregion private attributes
@@ -20,7 +20,7 @@ module.exports = class CartItem {
         //TODO Implement this method
         this.#articleId = articleId;
         this._name = name;
-        this._quantity = quantity;
+        this.#_quantity = quantity;
         this._price = price;
     }
 
@@ -80,6 +80,9 @@ module.exports = class CartItem {
 
     #validateQuantity(quantity) {
         //TODO Implement this method
+        if (typeof quantity !== "number" || quantity < 1) {
+            throw new InvalidQuantityException();
+        }
     }
 
     #validatePrice(price) {
