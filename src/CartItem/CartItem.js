@@ -8,10 +8,10 @@ module.exports = class CartItem {
 
     //region private attributes
     //TODO Missing private attributs
-    _articleId
-    _name
-    _quantity
-    _price
+    _articleId;
+    _name;
+    _quantity;
+    _price;
 
     //endregion private attributes
 
@@ -26,7 +26,7 @@ module.exports = class CartItem {
 
     get articleId() {
         //TODO Implement this method
-        return this._articleId
+        return this._articleId;
     }
 
     get name() {
@@ -36,7 +36,7 @@ module.exports = class CartItem {
 
     get quantity() {
         //TODO Implement this method
-        return this._quantity
+        return this._quantity;
     }
 
     set quantity(value) {
@@ -66,7 +66,7 @@ module.exports = class CartItem {
     }
 
     set #name(value) {
-        this.#name = value;
+        return this._name = value;
     }
 
     #validateArticleId(articleId) {
