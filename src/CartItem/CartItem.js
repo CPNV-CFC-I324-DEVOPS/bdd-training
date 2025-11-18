@@ -36,6 +36,7 @@ module.exports = class CartItem {
 
     set quantity(value) {
         //TODO Implement this method
+        this._quantity = value;
     }
 
     get price() {
