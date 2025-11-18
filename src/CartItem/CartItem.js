@@ -8,10 +8,10 @@ module.exports = class CartItem {
 
     //region private attributes
     //TODO Missing private attributs
-    #articleId
-    #name
-    #quantity
-    #price
+    _articleId
+    _name
+    _quantity
+    _price
 
     //endregion private attributes
 
